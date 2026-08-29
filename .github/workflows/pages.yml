@@ -21,10 +21,22 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Create Pages site
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages" \
+            -H "Accept: application/vnd.github+json" \
+            -f build_type=workflow \
+            -f source[branch]=main \
+            -f source[path]=/ || true
+
       - uses: actions/checkout@v4
 
       - uses: actions/configure-pages@v5
-        continue-on-error: true
+        with:
+          enablement: true
 
       - uses: actions/upload-pages-artifact@v3
         with:
