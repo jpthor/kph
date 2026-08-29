@@ -4,6 +4,8 @@ iPhone GPS + accelerometer speedometer. Live **km/h**, offline after first load,
 
 **Live:** https://jpthor.github.io/kph/
 
+Enable GitHub Pages once (repo Settings → Pages → Deploy from a branch → `main` / `/` root → Save). The site is already on `main` at the repo root.
+
 ## Add to Home Screen (iPhone)
 
 1. Open https://jpthor.github.io/kph/ in Safari.
