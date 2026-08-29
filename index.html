@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#07090C">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="kph">
+  <meta name="description" content="iPhone GPS and accelerometer speed in km/h">
+  <title>kph</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <p class="brand">kph</p>
+      <p id="status" class="status" aria-live="polite">Tap Start</p>
+    </header>
+
+    <section class="speed-block" aria-label="Current speed">
+      <p id="speed" class="speed">--</p>
+      <p class="unit">km/h</p>
+    </section>
+
+    <section class="readouts" aria-label="Sensors">
+      <div class="chip">
+        <span class="label">accel</span>
+        <span id="accel">— g</span>
+      </div>
+      <div class="chip">
+        <span class="label">gps</span>
+        <span id="accuracy">±— m</span>
+      </div>
+      <div class="chip">
+        <span class="label">hdg</span>
+        <span id="heading">—°</span>
+      </div>
+      <div class="chip">
+        <span class="label">max</span>
+        <span id="max">—</span>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button id="start" class="btn primary" type="button">Start</button>
+      <button id="stop" class="btn" type="button" disabled>Stop</button>
+    </div>
+
+    <p id="install-hint" class="hint">Share → Add to Home Screen</p>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
